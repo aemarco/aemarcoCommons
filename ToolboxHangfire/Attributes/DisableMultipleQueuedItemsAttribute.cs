@@ -117,7 +117,7 @@ public class DisableMultipleQueuedItemsAttribute : JobFilterAttribute, IClientFi
         {
             var jobType = job.Type is null
                 ? "noJobType"
-                : job.Type.Name;
+                : job.Type.FullName ?? job.Type.Name;
             var jobMethod = job.Method is null
                 ? "noJobMethod"
                 : job.Method.Name;
