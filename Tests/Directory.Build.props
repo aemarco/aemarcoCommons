@@ -1,11 +1,11 @@
 <!-- Tests -->
 <Project>
 
+	<!-- everything from the root Directory.Build.props, plus the test setup below -->
+	<Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
 	<!-- project definition -->
 	<PropertyGroup>
-		<DefaultNetVersion>net10.0</DefaultNetVersion>
-		<Nullable>enable</Nullable>
-
 		<IsPackable>false</IsPackable>
 		<IsTestProject>true</IsTestProject>
 	</PropertyGroup>
@@ -16,9 +16,6 @@
 	</ItemGroup>
 
 	<!-- nuget references -->
-	<PropertyGroup>
-		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-	</PropertyGroup>
 	<ItemGroup>
 
 		<!-- basics -->
