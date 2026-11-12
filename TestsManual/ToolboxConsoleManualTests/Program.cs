@@ -201,7 +201,7 @@ internal static class Program
     private static void NetworkNavigation(string? _)
     {
         Console.WriteLine();
-        var share = PowerConsole.EnsureTextInput("Input server name here", 3).ToUpper();
+        var share = PowerConsole.EnsureTextInput("Input server name here", 3).ToUpperInvariant();
         var root = new DirectoryInfo(Environment.CurrentDirectory).Root;
         Describe(@"Navigate to any share on given server");
         var home = PowerConsole.PathSelector(root.FullName, new[] { share });

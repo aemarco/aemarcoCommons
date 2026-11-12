@@ -43,8 +43,8 @@ public static class DirectoryStuff
 
             // delete from bottom up
             if (!new DirectoryInfo(path).GetFiles("*", SearchOption.AllDirectories).Any(x =>
-                    !IgnoredFiles.Contains(x.Name.ToLower()) ||
-                    !IgnoredExtensions.Contains(x.Extension.ToLower())))
+                    !IgnoredFiles.Contains(x.Name.ToLowerInvariant()) ||
+                    !IgnoredExtensions.Contains(x.Extension.ToLowerInvariant())))
             {
                 Directory.Delete(path, true);
             }

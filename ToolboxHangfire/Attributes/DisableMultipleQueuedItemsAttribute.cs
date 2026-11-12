@@ -83,7 +83,7 @@ public class DisableMultipleQueuedItemsAttribute : JobFilterAttribute, IClientFi
 
             if (fingerprint != null &&
                 fingerprint.ContainsKey(HangFinger.TimestampKey) &&
-                DateTimeOffset.TryParse(fingerprint[HangFinger.TimestampKey], null, DateTimeStyles.RoundtripKind, out var timestamp) &&
+                DateTimeOffset.TryParse(fingerprint[HangFinger.TimestampKey], CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var timestamp) &&
                 DateTimeOffset.UtcNow <= timestamp.Add(_jobLockTimeout))
             {
                 // Actual fingerprint found, returning.

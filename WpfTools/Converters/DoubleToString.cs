@@ -18,7 +18,7 @@ public class DoubleToString : IValueConverter
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         string? strValue = value as string;
-        if (double.TryParse(strValue, out var resultDouble))
+        if (double.TryParse(strValue, NumberStyles.Float | NumberStyles.AllowThousands, culture, out var resultDouble))
         {
             if (parameter is string strParameter && !string.IsNullOrWhiteSpace(strParameter))
             {
@@ -42,7 +42,7 @@ internal class DoubleToStringConverterParameter
     {
         // min=0.1,max=100
         CultureInfo culture = CultureInfo.InvariantCulture;
-        parameters = parameters.ToLower();
+        parameters = parameters.ToLowerInvariant();
         string[] vals = parameters.Split(',');
         foreach (var val in vals)
         {

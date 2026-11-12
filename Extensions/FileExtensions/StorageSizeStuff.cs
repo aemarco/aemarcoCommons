@@ -13,8 +13,8 @@ public static class StorageSizeStuff
         var result = Convert.ToDecimal(value);
         string[] sizes = { "B", "KB", "MB", "GB", "TB" };
 
-        sourceUnit = sourceUnit.ToUpper();
-        targetUnit = targetUnit.ToUpper();
+        sourceUnit = sourceUnit.ToUpperInvariant();
+        targetUnit = targetUnit.ToUpperInvariant();
         if (!sizes.Contains(sourceUnit)) throw new ArgumentOutOfRangeException(nameof(sourceUnit));
         if (!sizes.Contains(targetUnit)) throw new ArgumentOutOfRangeException(nameof(targetUnit));
 

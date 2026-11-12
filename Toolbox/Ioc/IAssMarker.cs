@@ -10,7 +10,7 @@ public interface IAssMarker
     {
         var assFile = Path
             .GetFileNameWithoutExtension(GetType().Assembly.Location)
-            .ToLower();
+            .ToLowerInvariant();
         if (string.IsNullOrWhiteSpace(assFile))
             return;
 

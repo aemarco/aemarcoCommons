@@ -185,7 +185,7 @@ public class Share
         if (!IsFileSystem) return false;
         if (null == path || 0 == path.Length) return true;
 
-        return path.ToLower().StartsWith(_path.ToLower());
+        return path.StartsWith(_path, StringComparison.OrdinalIgnoreCase);
     }
 }
 
@@ -495,7 +495,7 @@ public class ShareCollection : ReadOnlyCollectionBase
     {
         if (null != server && 0 != server.Length && !IsW2KUp)
         {
-            server = server.ToUpper();
+            server = server.ToUpperInvariant();
 
             // On NT4, 9x and Me, server has to start with "\\"
             if (!('\\' == server[0] && '\\' == server[1]))

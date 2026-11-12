@@ -18,7 +18,7 @@ public static class HostApplicationBuilderExtension
 
         var args = Environment.GetCommandLineArgs();
         var command = args.Length > 1
-            ? args[1].ToLower()
+            ? args[1].ToLowerInvariant()
             : null;
         Func<Task> act = command switch
         {
