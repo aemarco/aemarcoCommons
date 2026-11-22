@@ -7,7 +7,7 @@ public static class StringRuleBuilderSecretsExtensions
     {
         return ruleBuilder
             .Must(text =>
-                text is not null &&
+                !string.IsNullOrWhiteSpace(text) &&
                 text != "secret")
             .WithMessage("Secret '{PropertyName}' must be configured");
     }
