@@ -4,6 +4,7 @@ using Hangfire.States;
 using Hangfire.Storage;
 using Microsoft.Extensions.Logging;
 using Serilog.Context;
+using System.Diagnostics;
 
 #pragma warning disable IDE0130
 
@@ -17,6 +18,12 @@ public class LogEverythingFilter :
     IServerFilter
 
 {
+
+    /// <summary>
+    /// Name of the <see cref="ActivitySource"/> of the job spans, to be added to the tracing setup.
+    /// </summary>
+    public const string ActivitySourceName = "aemarcoCommons.ToolboxHangfire";
+    private static readonly ActivitySource Source = new(ActivitySourceName);
 
     private readonly ILogger<LogEverythingFilter> _logger;
     public LogEverythingFilter(
@@ -87,6 +94,12 @@ public class LogEverythingFilter :
             context.BackgroundJob.Id);
         context.Items["JobIdLogProperty"] = logScope;
 
+        //the span of the job: its trace id goes on every log event of the job and with the calls it makes to other services (traceparent)
+        var activity = Source.StartActivity(
+            $"{context.BackgroundJob.Job?.Type.Name}.{context.BackgroundJob.Job?.Method.Name}");
+        activity?.SetTag("jobId", context.BackgroundJob.Id);
+        context.Items["JobActivity"] = activity;
+
         _logger.LogDebug(
             "Job '{jobId}' starting to perform with '{jobType}:{jobMethod}:{jobParameters}'",
             context.BackgroundJob.Id,
@@ -102,6 +115,14 @@ public class LogEverythingFilter :
             context.BackgroundJob.Job?.Type.Name,
             context.BackgroundJob.Job?.Method.Name,
             context.BackgroundJob.Job?.Args);
+
+        if (context.Items.TryGetValue("JobActivity", out var activityObj) &&
+            activityObj is Activity activity)
+        {
+            if (context is { Exception: { } exception, ExceptionHandled: false })
+                activity.SetStatus(ActivityStatusCode.Error, exception.Message);
+            activity.Dispose();
+        }
 
         if (context.Items.TryGetValue("JobIdLogProperty", out var obj) &&
             obj is IDisposable propScope)
